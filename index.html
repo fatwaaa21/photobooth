@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f1e9">
+  <title>SNAPBOOTH — Online Photobooth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SNAP<span>BOOTH.</span></div>
+    <div class="top-right"><div class="top-note">YOUR LITTLE MEMORY STUDIO</div><button id="kioskBtn" class="ghost small" type="button">⛶ Mode kios</button></div>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="hero-mark">✳</div>
+        <div class="eyebrow">A LITTLE MOMENT, A LOVELY MEMORY</div>
+        <h1>Capture your<br>little moments.</h1>
+        <p class="lead">Ambil foto, pilih gaya favoritmu, dan simpan kenangan dalam satu photo strip yang bisa kamu bawa pulang.</p>
+      </div>
+
+      <div class="section-head">
+        <h3>01 — Choose your style</h3>
+        <p>Pilih satu tema favoritmu</p>
+      </div>
+      <div class="themes">
+        <button class="theme-card selected" data-theme="retro" type="button">
+          <div class="theme-art retro"><div class="mini-strip"><i></i><i></i><i></i><i></i></div></div>
+          <div class="theme-name">Retro Vintage</div><p class="theme-desc">Warm, classic & timeless</p>
+        </button>
+        <button class="theme-card" data-theme="pastel" type="button">
+          <div class="theme-art pastel"><div class="mini-strip"><i></i><i></i><i></i><i></i></div></div>
+          <div class="theme-name">Pastel Aesthetic</div><p class="theme-desc">Soft, sweet & playful</p>
+        </button>
+        <button class="theme-card" data-theme="modern" type="button">
+          <div class="theme-art modern"><div class="mini-strip"><i></i><i></i><i></i><i></i></div></div>
+          <div class="theme-name">Modern Minimalist</div><p class="theme-desc">Clean, simple & chic</p>
+        </button>
+        <button class="theme-card" data-theme="scrap" type="button">
+          <div class="theme-art scrap"><div class="mini-strip"><i></i><i></i><i></i><i></i></div></div>
+          <div class="theme-name">Scrapbook</div><p class="theme-desc">Fun, colorful & creative</p>
+        </button>
+      </div>
+
+      <div class="section-head"><h3>02 — Customize your strip</h3><p>Atur sebelum mulai</p></div>
+      <div class="choice-row">
+        <div class="choice">
+          <label for="layoutSelect">Layout hasil foto</label>
+          <select id="layoutSelect">
+            <option value="vertical">Strip vertikal</option>
+            <option value="grid">Kolase 2 kolom</option>
+          </select>
+          <small>Kamu bisa memilih bentuk hasil akhir.</small>
+        </div>
+        <div class="choice">
+          <label for="countSelect">Jumlah foto</label>
+          <select id="countSelect">
+            <option value="3">3 foto</option>
+            <option value="4" selected>4 foto</option>
+            <option value="6">6 foto</option>
+          </select>
+          <small>Kolase 2 kolom tersedia untuk 4 dan 6 foto.</small>
+        </div>
+        <div class="choice">
+          <label for="captionInput">Tulisan kecil / caption</label>
+          <input id="captionInput" maxlength="36" value="little moments, big memories" placeholder="Tulis pesanmu...">
+          <small>Maksimal 36 karakter.</small>
+        </div>
+      </div>
+      <div class="start-wrap"><button id="startBtn" class="primary">Open Photobooth&nbsp; →</button></div>
+    </section>
+
+    <section id="cameraScreen" class="screen">
+      <div class="work-head">
+        <div><div class="eyebrow">LET'S MAKE A MEMORY</div><h2>Ready, set, smile.</h2><div class="step">STEP 01 / PHOTO SESSION</div></div>
+        <button id="backHomeBtn" class="ghost">← Ganti tema</button>
+      </div>
+      <div class="studio">
+        <div class="camera-card">
+          <div class="camera-frame">
+            <video id="video" autoplay playsinline muted></video>
+            <div id="cameraPlaceholder" class="camera-placeholder"><div>◉</div><strong>Kamera belum aktif</strong><p>Izinkan akses kamera untuk memulai.</p></div>
+            <div id="countdown" class="countdown">3</div>
+          </div>
+          <div class="camera-tools"><span id="cameraStatus">Menunggu akses kamera…</span><button id="retryCameraBtn" class="secondary">Aktifkan kamera</button></div>
+        </div>
+        <aside class="settings-card">
+          <div class="theme-chip" id="selectedThemeLabel">RETRO VINTAGE</div>
+          <h3>Photo settings</h3>
+          <div class="field cam-opt"><label for="dateInput">Tanggal pada foto</label><input id="dateInput" type="date"></div>
+          <div class="field cam-opt"><label for="liveCaption">Caption</label><input id="liveCaption" maxlength="36" value="little moments, big memories"></div>
+          <div class="field cam-opt"><label for="cameraFilter">Preview filter</label>
+            <select id="cameraFilter">
+              <option value="theme">Sesuai tema</option>
+              <option value="none">Natural</option>
+              <option value="mono">Black & white</option>
+              <option value="warm">Warm</option>
+              <option value="vintage">Vintage</option>
+              <option value="bright">Cerah</option>
+              <option value="cool">Dingin</option>
+              <option value="drama">Dramatis</option>
+              <option value="soft">Soft</option>
+            </select>
+            <div class="hint">Filter diterapkan pada hasil foto juga.</div>
+          </div>
+          <div class="field cam-opt"><label for="timerSelect">Timer hitung mundur</label>
+            <select id="timerSelect">
+              <option value="3">3 detik</option>
+              <option value="5">5 detik</option>
+              <option value="10">10 detik</option>
+            </select>
+          </div>
+          <label class="check cam-opt"><input type="checkbox" id="mirrorToggle" checked> Mode cermin (seperti selfie)</label>
+          <button id="captureBtn" class="primary" disabled>Take 4 Photos&nbsp; ✦</button>
+          <p class="privacy">Kamera hanya digunakan di browser untuk mengambil foto. Foto tidak dikirim ke server.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="work-head">
+        <div><div class="eyebrow">YOUR MEMORY IS READY</div><h2>Look at that!</h2><div class="step">STEP 02 / YOUR PHOTO STRIP</div></div>
+        <button id="editBtn" class="ghost">← Kembali</button>
+      </div>
+      <div class="result-layout">
+        <div class="result-card"><canvas id="resultCanvas"></canvas></div>
+        <aside class="settings-card result-side">
+          <div class="success-icon">✓</div>
+          <h3>Your photo strip is ready!</h3>
+          <p>Suka dengan hasilnya? Simpan ke perangkatmu atau ambil ulang foto jika ingin mencoba lagi.</p>
+          <div class="field"><label for="frameSelect">Pilih frame</label>
+            <select id="frameSelect">
+              <option value="theme">Sesuai tema</option>
+              <option value="white">Putih polos</option>
+              <option value="film">Roll film hitam</option>
+              <option value="dots">Polkadot</option>
+              <option value="hearts">Love pink</option>
+              <option value="gingham">Kotak-kotak biru</option>
+            </select>
+          </div>
+          <div class="field"><label>Ulang satu foto</label>
+            <div id="retakeList" class="retake-list"></div>
+            <div class="hint">Pilih foto yang ingin diulang. Foto lainnya tetap tersimpan.</div>
+          </div>
+          <button id="downloadBtn" class="primary">↓ Download Photo (PNG)</button>
+          <button id="retakeBtn" class="secondary">↻ Ulang semua foto</button>
+          <button id="newSessionBtn" class="ghost">Choose Another Theme</button>
+          <div class="notice">Tips: hasil foto dibuat langsung di browser. Pastikan kamu mengunduhnya sebelum menutup halaman.</div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <footer>Made with ♥ by SNAPBOOTH. &nbsp;·&nbsp; Your memories stay yours.</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
