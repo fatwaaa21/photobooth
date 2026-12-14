@@ -8,13 +8,6 @@
     modern:{label:'MODERN MINIMALIST',bg:'#f1f1ef',ink:'#292929',accent:'#555555',filter:'grayscale(.88) contrast(1.08)'},
     scrap:{label:'SCRAPBOOK',bg:'#f5eafa',ink:'#5b456a',accent:'#a783c2',filter:'saturate(1.12)'}
   };
-  const frames = {
-    white:{bg:'#ffffff',ink:'#28251f',accent:'#827b70'},
-    film:{bg:'#161616',ink:'#ffffff',accent:'#d8b66a'},
-    dots:{bg:'#fff6dc',ink:'#5a4326',accent:'#b9792f'},
-    hearts:{bg:'#ffe3ec',ink:'#8a2f52',accent:'#d6537f'},
-    gingham:{bg:'#f4f9ff',ink:'#23466b',accent:'#4a7db3'}
-  };
   const filters = {
     none:'none',
     mono:'grayscale(1)',
@@ -61,7 +54,7 @@
   }
   function updateLabels(){
     const retaking = retakeIndex !== null;
-    $('captureBtn').textContent = retaking ? `Retake Photo ${retakeIndex+1}  ✦` : `Take ${photoCount()} Photos  ✦`;
+    $('captureBtn').textContent = retaking ? `Retake Photo ${retakeIndex+1}  ✦` : `Take ${photoCount()} Photos  ✦`;
     $('backHomeBtn').textContent = retaking ? '← Batal' : '← Ganti tema';
   }
   function setBusy(value){
@@ -255,22 +248,6 @@
     const sw = w/scale, sh = h/scale;
     ctx.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,w,h);
   }
-  function drawFrame(ctx,frame,W,H){
-    if(frame === 'film'){
-      ctx.fillStyle = '#f4f1ea';
-      for(let y=20; y<H-30; y+=62){ ctx.fillRect(14,y,24,34); ctx.fillRect(W-38,y,24,34); }
-    }else if(frame === 'dots'){
-      ctx.fillStyle = '#f2c66d';
-      for(let y=24,r=0; y<H; y+=48,r++) for(let x=24+(r%2)*24; x<W; x+=48){ ctx.beginPath(); ctx.arc(x,y,8,0,Math.PI*2); ctx.fill(); }
-    }else if(frame === 'hearts'){
-      ctx.fillStyle = '#f49ab8'; ctx.font = '30px sans-serif'; ctx.textAlign = 'center';
-      for(let y=45,r=0; y<H; y+=70,r++) for(let x=28+(r%2)*35; x<W; x+=70) ctx.fillText('♥',x,y);
-    }else if(frame === 'gingham'){
-      ctx.fillStyle = 'rgba(90,145,205,.22)';
-      for(let x=0; x<W; x+=60) ctx.fillRect(x,0,30,H);
-      for(let y=0; y<H; y+=60) ctx.fillRect(0,y,W,30);
-    }
-  }
   function formatDate(value){
     if(!value) return '';
     return new Date(value+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
@@ -291,7 +268,8 @@
     const imgs = await Promise.all(photos.map(loadImage));
     const n = imgs.length;
     const frame = $('frameSelect').value;
-    const t = frames[frame] || themes[selectedTheme];
+    const fr = window.SnapFrames ? SnapFrames.get(frame) : null;
+    const t = fr || themes[selectedTheme];
     const vertical = $('layoutSelect').value === 'vertical' || n % 2 === 1;
     const caption = $('liveCaption').value.trim();
     const date = formatDate($('dateInput').value);
@@ -308,8 +286,8 @@
 
     canvas.width = W; canvas.height = H;
     ctx.fillStyle = t.bg; ctx.fillRect(0,0,W,H);
-    if(frame !== 'theme'){
-      drawFrame(ctx,frame,W,H);
+    if(fr){
+      fr.back(ctx,W,H);
     }else if(selectedTheme === 'scrap'){
       ctx.fillStyle = '#d6b5e8'; ctx.font = 'bold 45px sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('✦',35,65); ctx.fillText('✿',W-95,H-65);
@@ -318,8 +296,8 @@
       ctx.strokeStyle = t.accent; ctx.lineWidth = 5; ctx.strokeRect(22,22,W-44,H-44);
     }
 
-    const patterned = ['dots','hearts','gingham'].includes(frame);
-    if(patterned) roundedRect(ctx,pad,24,W-pad*2,76,20,t.bg);
+    const patterned = fr && fr.panel;
+    if(patterned) roundedRect(ctx,pad,vertical?42:44,W-pad*2,vertical?58:68,20,patterned);
     ctx.fillStyle = t.ink; ctx.textAlign = 'center';
     ctx.font = `bold ${vertical?39:45}px "DM Sans", sans-serif`;
     ctx.fillText(selectedTheme==='retro'?'PHOTO MEMORIES':selectedTheme==='pastel'?'little happy moments':selectedTheme==='modern'?'PHOTO SESSION':'our little scrapbook', W/2, vertical?82:91);
@@ -333,7 +311,8 @@
     });
 
     const footerY = H - (vertical ? 90 : 105);
-    if(patterned) roundedRect(ctx,40,footerY-58,W-80,104,20,t.bg);
+    if(fr && fr.front) fr.front(ctx,{W,H,x0:pad,x1:W-pad,y0:top,y1:top+rows*h+(rows-1)*gap,footerY,vertical});
+    if(patterned) roundedRect(ctx,40,footerY-58,W-80,104,20,patterned);
     ctx.fillStyle = t.ink; ctx.textAlign = 'center';
     ctx.font = `${selectedTheme==='modern'?'600':'italic'} ${vertical?30:34}px "DM Sans", sans-serif`;
     if(caption) ctx.fillText(caption,W/2,footerY-12,W-100);
